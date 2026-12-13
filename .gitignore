@@ -1,5 +1,11 @@
-# Object file
-*.o
+# Rahasia dan kredensial
+.env
 
-# Ada Library Information
-*.ali
+# File sampah editor dan OS
+.DS_Store
+.vscode/
+.idea/
+
+# Log
+*.log
+db/99-dev-admin.sql
