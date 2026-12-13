@@ -1,0 +1,15 @@
+name: CI
+
+on: [push]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cek syntax PHP
+        run: docker run --rm -v "$PWD":/app -w /app php:8.3-cli sh -c "find . -name '*.php' -print0 | xargs -0 -n1 php -l"
+
+      - name: Build image Docker
+        run: docker build -t frianhouse:ci .
