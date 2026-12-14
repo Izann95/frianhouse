@@ -13,3 +13,13 @@ jobs:
 
       - name: Build image Docker
         run: docker build -t frianhouse:ci .
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Scan rahasia di riwayat commit (gitleaks)
+        run: docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/repo ghcr.io/gitleaks/gitleaks:latest git /repo --redact --verbose
