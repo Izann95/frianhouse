@@ -4,6 +4,8 @@ services:
     ports:
       - "8080:80"
     env_file: .env
+    volumes:
+      - uploads_data:/var/www/html/assets/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -26,3 +28,4 @@ services:
 
 volumes:
   db_data:
+  uploads_data:
