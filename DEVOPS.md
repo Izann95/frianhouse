@@ -59,3 +59,9 @@ docker compose down -v && docker compose up -d --build
 - Akun admin bawaan dari dump dibuang dari `db/01-schema.sql`, diganti akun lokal buatan sendiri yang tidak di-commit.
 - Folder `db/` masuk `.dockerignore`, jadi tidak ikut terbungkus ke image web.
 - Port MySQL tidak dibuka ke host. Hanya container `web` yang bisa menjangkaunya.
+
+## Catatan lingkungan dan temuan
+
+- `.htaccess` dan `mod_rewrite`: halaman admin dipanggil tanpa ekstensi (`/admin/post-create`), tetapi repo asli tidak menyertakan aturan rewrite-nya. `.htaccess` di repo ini dibuat untuk lingkungan Docker; jangan disalin ke hosting production tanpa memeriksa aturan yang sudah ada di sana.
+- Upload gambar: folder `assets/uploads/` dimiliki `www-data` (lihat `Dockerfile`) dan disimpan di volume `uploads_data`, jadi file tetap ada setelah image dibangun ulang.
+- Temuan: 22 halaman admin memanggil `includes/footer.php` (relatif ke `admin/`), tetapi `admin/includes/footer.php` tidak ada di repo. Akibatnya halaman admin menampilkan error PHP di bagian bawah. Belum diperbaiki karena itu kode milik pemilik situs; file aslinya perlu diminta dari hosting.
