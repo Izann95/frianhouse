@@ -3,3 +3,13 @@ RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.php -f
 RewriteRule ^(.+)$ $1.php [L]
+
+# URL blog bersih (dari komentar di blog/index.php)
+RewriteRule ^blog/halaman/([0-9]+)/?$ blog/index.php?halaman=$1 [L,QSA]
+RewriteRule ^blog/kategori/([^/]+)/halaman/([0-9]+)/?$ blog/index.php?kategori=$1&halaman=$2 [L,QSA]
+RewriteRule ^blog/kategori/([^/]+)/?$ blog/index.php?kategori=$1 [L,QSA]
+RewriteRule ^blog/cari/([^/]+)/halaman/([0-9]+)/?$ blog/index.php?cari=$1&halaman=$2 [L,QSA]
+RewriteRule ^blog/cari/([^/]+)/?$ blog/index.php?cari=$1 [L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^blog/([^/]+)/?$ blog/read.php?slug=$1 [L,QSA]
